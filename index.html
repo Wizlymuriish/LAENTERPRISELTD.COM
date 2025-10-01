@@ -1,0 +1,1817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L & A Enterprise | SHOP SMART.LIVE SMART</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #e74c3c;
+            --secondary: #3498db;
+            --accent: #f1c40f;
+            --dark: #2c3e50;
+            --light: #f8f9fa;
+            --white: #ffffff;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--white);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Montserrat', serif;
+            font-weight: 700;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 16px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+        
+        .btn:hover {
+            background: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-secondary {
+            background: var(--secondary);
+            color: var(--white);
+        }
+        
+        .btn-secondary:hover {
+            background: #2980b9;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 42px;
+            position: relative;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--primary);
+        }
+        
+        .section-title p {
+            font-size: 18px;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 20px auto 0;
+        }
+        
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-family: 'Montserrat', serif;
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--dark);
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--primary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 17px;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--primary);
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+        
+        nav ul li a:hover::after, nav ul li a.active::after {
+            width: 100%;
+        }
+        
+        .header-icons {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .header-icons a {
+            color: var(--dark);
+            font-size: 20px;
+            transition: var(--transition);
+        }
+        
+        .header-icons a:hover {
+            color: var(--primary);
+        }
+        
+        .mobile-toggle {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--dark);
+        }
+        
+        /* Page Styles */
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.9)), url('logo.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+        
+        .hero-content {
+            max-width: 700px;
+            padding: 20px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero h1 {
+            font-size: 60px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            color: var(--dark);
+        }
+        
+        .hero p {
+            font-size: 22px;
+            margin-bottom: 30px;
+            color: var(--gray);
+            font-weight: 500;
+        }
+        
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+        }
+        
+        /* Categories Section */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+        }
+        
+        .category-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            padding: 40px 20px;
+            text-decoration: none;
+            color: var(--dark);
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            color: var(--primary);
+        }
+        
+        .category-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--dark);
+            font-size: 36px;
+        }
+        
+        .category-card h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        /* Products Section */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .product-img {
+            height: 300px;
+            overflow: hidden;
+        }
+        
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .product-card:hover .product-img img {
+            transform: scale(1.1);
+        }
+        
+        .product-content {
+            padding: 25px;
+        }
+        
+        .product-content h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+        
+        .product-content p {
+            color: var(--gray);
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+        
+        .product-price {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .product-actions .btn {
+            padding: 10px 20px;
+            font-size: 14px;
+        }
+        
+        /* Offers Section */
+        .offers {
+            background: #f9f9f9;
+        }
+        
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .offer-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 4px solid var(--secondary);
+        }
+        
+        .offer-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .offer-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--white);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        
+        .offer-card h3 {
+            font-size: 26px;
+            margin-bottom: 15px;
+        }
+        
+        .offer-card p {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+        
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h2 {
+            font-size: 42px;
+            margin-bottom: 25px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .about-text h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 70px;
+            height: 3px;
+            background: var(--primary);
+        }
+        
+        .about-text p {
+            font-size: 18px;
+            margin-bottom: 25px;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            height: 500px;
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            background: #f9f9f9;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+        
+        .testimonial-content {
+            margin-top: 20px;
+            margin-bottom: 20px;
+            font-style: italic;
+            color: var(--gray);
+            font-size: 16px;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+        }
+        
+        .author-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .author-info h4 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        
+        .author-info p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+        
+        /* Contact Section */
+        .contact-container {
+            display: flex;
+            gap: 50px;
+        }
+        
+        .contact-info {
+            flex: 1;
+        }
+        
+        .contact-info h2 {
+            font-size: 42px;
+            margin-bottom: 30px;
+        }
+        
+        .contact-details {
+            margin-bottom: 40px;
+        }
+        
+        .contact-item {
+            display: flex;
+            margin-bottom: 25px;
+        }
+        
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 24px;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+        
+        .contact-text h4 {
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+        
+        .contact-text p, .contact-text a {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 18px;
+            transition: var(--transition);
+        }
+        
+        .contact-text a:hover {
+            color: var(--primary);
+        }
+        
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #25D366;
+            color: var(--white);
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: var(--transition);
+        }
+        
+        .whatsapp-btn:hover {
+            background: #128C7E;
+            transform: translateY(-3px);
+        }
+        
+        .map-container {
+            flex: 1;
+            height: 400px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-col h3 {
+            font-size: 24px;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--primary);
+        }
+        
+        .footer-col p {
+            color: #b0b0b0;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--white);
+            transition: var(--transition);
+            font-size: 18px;
+        }
+        
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links li a {
+            color: #b0b0b0;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 17px;
+        }
+        
+        .footer-links li a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+        
+        .business-hours {
+            list-style: none;
+        }
+        
+        .business-hours li {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .business-hours li:last-child {
+            border-bottom: none;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #b0b0b0;
+            font-size: 16px;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 48px;
+            }
+            
+            .about-content,
+            .contact-container {
+                flex-direction: column;
+            }
+            
+            .about-image {
+                width: 100%;
+                height: 400px;
+            }
+            
+            .map-container {
+                height: 300px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+            
+            nav ul {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                flex-direction: column;
+                background: var(--white);
+                width: 100%;
+                text-align: center;
+                padding: 30px 0;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                transition: var(--transition);
+            }
+            
+            nav ul.active {
+                left: 0;
+            }
+            
+            nav ul li {
+                margin: 15px 0;
+            }
+            
+            .hero h1 {
+                font-size: 38px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+                font-size: 15px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .section-title h2 {
+                font-size: 32px;
+            }
+            
+            .about-text h2 {
+                font-size: 32px;
+            }
+            
+            .contact-info h2 {
+                font-size: 32px;
+            }
+        }
+        
+        /* Category filter buttons */
+        .category-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .filter-btn {
+            padding: 10px 25px;
+            background: var(--light);
+            border: 1px solid var(--light-gray);
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            font-size: 16px;
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">L & A <span>Enterprise</span></a>
+            <div class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+                    <li><a href="#" class="nav-link" data-page="shop">Shop</a></li>
+                    <li><a href="#" class="nav-link" data-page="about">About</a></li>
+                    <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <a href="#"><i class="fas fa-search"></i></a>
+                <a href="#"><i class="fas fa-shopping-bag"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <div class="page active" id="home">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                 
+                <h1>Carry Style, Wear Confidence</h1>
+                <p>Discover our curated collection of trendy and affordable fashion accessories for every occasion.</p>
+                <div class="hero-btns">
+                    <a href="#" class="btn nav-link" data-page="shop">Shop Now</a>
+                    <a href="#" class="btn btn-outline nav-link" data-page="shop">New Arrivals</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section class="categories">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Shop by Category</h2>
+                    <p>Explore our carefully selected collections</p>
+                </div>
+                
+                <div class="categories-grid">
+                    <a href="#" class="category-card nav-link" data-page="shop" data-category="bags">
+                        <div class="category-icon">
+                            <i class="fas fa-handbag"></i>
+                        </div>
+                        <h3>Bags</h3>
+                        <p>Moneybags, slim bags & chest bags</p>
+                    </a>
+                    
+                    <a href="#" class="category-card nav-link" data-page="shop" data-category="perfumes">
+                        <div class="category-icon">
+                            <i class="fas fa-spray-can"></i>
+                        </div>
+                        <h3>Perfumes</h3>
+                        <p>Refillable fragrances</p>
+                    </a>
+                    
+                    <a href="#" class="category-card nav-link" data-page="shop" data-category="footwear">
+                        <div class="category-icon">
+                            <i class="fas fa-shoe-prints"></i>
+                        </div>
+                        <h3>Footwear</h3>
+                        <p>Doll shoes for all ages</p>
+                    </a>
+                    
+                    <a href="#" class="category-card nav-link" data-page="shop" data-category="accessories">
+                        <div class="category-icon">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <h3>Accessories</h3>
+                        <p>Socks, earrings & more</p>
+                    </a>
+                    
+                    <a href="#" class="category-card nav-link" data-page="shop" data-category="kids">
+                        <div class="category-icon">
+                            <i class="fas fa-child"></i>
+                        </div>
+                        <h3>Kids' Fashion</h3>
+                        <p>Stylish options for children</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section class="products">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Top Products</h2>
+                    <p>Our best-selling accessories loved by customers</p>
+                </div>
+                
+                <div class="products-grid">
+                    <!-- Product 1 -->
+                    <div class="product-card" data-category="bags">
+                        <div class="product-img">
+                            <img src="sling bag.jpg" alt="Sling bag">
+                        </div>
+                        <div class="product-content">
+                            <h3>StealthFit Chest Bag
+</h3>
+                            <p>A sporty and compact chest bag designed for easy access and security. Worn across the chest or back, it features a zippered main pocket, small front compartment, and adjustable strap. Ideal for travel, biking, or casual streetwear looks.
+
+Size: 26cm (L) x 7cm (W) x 15cm (H)
+.</p>
+                            <div class="product-price">Ksh 2,540</div>
+                            <div class="product-actions">
+                                <a href="https://wa.me/254769638625" class="btn btn-outline"><i class="fab fa-whatsapp"></i> Order</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 2 -->
+                    <div class="product-card" data-category="perfumes">
+                        <div class="product-img">
+                            <img src="chest bag.jpg" alt="Refillable Perfume">
+                        </div>
+                        <div class="product-content">
+                            <h3> Nyla Quilted Crossbody  
+</h3>
+                            <p>Trendy and compact, featuring a quilted finish with a chain strap — perfect for parties or quick runs.  
+Size: 18cm (L) x 7cm (W) x 14cm (H)
+
+</p>
+                            <div class="product-price">Ksh 3,000</div>
+                            <div class="product-actions">
+                                <a href="https://wa.me/254769638625" class="btn btn-outline"><i class="fab fa-whatsapp"></i> Order</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 3 -->
+                    <div class="product-card" data-category="footwear">
+                        <div class="product-img">
+                            <img src="d1.jpg" alt="Doll Shoes">
+                        </div>
+                        <div class="product-content">
+                            <h3>Doll Shoes</h3>
+                            <p>Elegant and comfortable flat shoes with a glossy finish and a small bow detail at the front. Ideal for both office wear and casual outings.  
+Size Range: 36–41 (Ladies)
+
+</p>
+                            <div class="product-price">Ksh 350</div>
+                            <div class="product-actions">
+                                <a href="https://wa.me/254769638625" class="btn btn-outline"><i class="fab fa-whatsapp"></i> Order</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 4 -->
+                    <div class="product-card" data-category="accessories">
+                        <div class="product-img">
+                            <img src="e2.jpg" alt="Statement Earrings">
+                        </div>
+                        <div class="product-content">
+                            <h3>Statement Earrings</h3>
+                            <p>Bold gold-tone earrings to elevate any outfit.</p>
+                            <div class="product-price">Ksh 150</div>
+                            <div class="product-actions">
+                                <a href="https://wa.me/254769638625" class="btn btn-outline"><i class="fab fa-whatsapp"></i> Order</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Offers Section -->
+        <section class="offers">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Special Offers</h2>
+                    <p>Exclusive deals and bundles for our valued customers</p>
+                </div>
+                
+                <div class="offers-grid">
+                    <div class="offer-card">
+                        <div class="offer-badge">SALE</div>
+                        <h3> Offer</h3>
+                        <p>Buy any bag and get 20% off on matching accessories!</p>
+                        <a href="#" class="btn">Shop Sale</a>
+                    </div>
+                    
+                    <div class="offer-card">
+                        <div class="offer-badge">NEW</div>
+                        <h3>First Order Discount</h3>
+                        <p>Get 15% off on your first order with us.</p>
+                        <a href="#" class="btn">Shop Now</a>
+                    </div>
+                    <div class="offer-card">
+                        <div class="offer-badge">BUNDLE</div>
+                        <h3>Complete Look Bundle</h3>
+                        <p>Bag + Perfume + Earrings combo at 25% off. Perfect gift!</p>
+                        <a href="#" class="btn">View Bundle</a>
+                    
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="testimonials">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Customer Testimonials</h2>
+                    <p>Hear what our customers have to say about their experience</p>
+                </div>
+                
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <p>"The leather moneybag is perfect! Fits all my essentials and looks so stylish. I've received so many compliments!I live in Umande "</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-img">
+                                <img src="v1.jpg" alt="Sarah Wanjiku">
+                            </div>
+                            <div class="author-info">
+                                <h4>Sarah Wanjiku</h4>
+                                <p>Online Customer</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <p>"I ordered from Mwireri.Ordered the doll shoes for my daughter and myself. They're comfortable and adorable! The WhatsApp ordering was so convenient."</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-img">
+                                <img src="v2.jpg" alt="Emily Rodriguez">
+                            </div>
+                            <div class="author-info">
+                                <h4>Emily Kamau</h4>
+                                <p>First-time Shopper</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <p>"I decided to visit myself from Maili nane  and bought The refillable perfume set which is amazing! The scents last all day and the bottle is so elegant. Will definitely buy again."</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-img">
+                                <img src="v3.jpg" alt="Michael Chen">
+                            </div>
+                            <div class="author-info">
+                                <h4>Michael Michuki</h4>
+                                <p>Loyal Customer</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Shop Page -->
+    <div class="page" id="shop">
+        <section class="products">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Our Products</h2>
+                    <p>Browse our complete collection of fashion accessories</p>
+                </div>
+                
+                <!-- Category Filter Buttons -->
+                <div class="category-filters">
+                    <button class="filter-btn active" data-filter="all">All Products</button>
+                    <button class="filter-btn" data-filter="bags">Bags</button>
+                    <button class="filter-btn" data-filter="perfumes">Perfumes</button>
+                    <button class="filter-btn" data-filter="footwear">Footwear</button>
+                    <button class="filter-btn" data-filter="accessories">Accessories</button>
+                    <button class="filter-btn" data-filter="kids">Kids' Fashion</button>
+                </div>
+                
+                <div class="products-grid" id="productsGrid">
+                    <!-- Product 1 -->
+                    <div class="product-card" data-category="bags">
+                        <div class="product-img">
+                            <img src="bag1.jpg" alt="Leather Moneybag">
+                        </div>
+                        <div class="product-content">
+                            <h3>Savannah Classic Moneybag
+</h3>
+                            <p>A compact and secure handbag designed for carrying essentials with style. Features multiple zipped compartments for money, cards, and small accessories. Made from durable faux leather with a smooth finish and adjustable strap — perfect for on-the-go convenience.
+
+Size: 22cm (L) x 5cm (W) x 14cm (H)
+
+</p>
+                            <div class="product-price">Ksh. 2,450</div>
+                            <div class="product-actions">
+                                <a href="https://wa.me/254769638625" class="btn btn-outline"><i class="fab fa-whatsapp"></i> Order</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 2 -->
+                    <div class="product-card" data-category="bags">
+                        <div class="product-img">
+                            <img src="bag2.jpg" alt="Refillable Perfume">
+                        </div>
+                        <div class="product-content">
+                            <h3>Luxe Zip Moneybag
+
+</h3>
+                            <p>A sleek and elegant moneybag with a smooth texture and double-zip closure for extra security. Comes with multiple inner slots for cash, coins, and cards. Lightweight and compact — perfect for everyday errands or quick outings.
+
+Size: 20cm (L) x 4cm (W) x 12cm (H)
+
+</p>
+                            <div class="product-price">Ksh. 3,000</div>
+                            <div class="product-actions">
+                                <a href="https://wa.me/254769638625" class="btn btn-outline"><i class="fab fa-whatsapp"></i> Order</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product a -->
+                    <div class="product-card" data-category="bags">
+                        <div class="product-img">
+                            <img src="sling bag.jpg" alt="Refillable Perfume">
+                        </div>
+                        <div class="product-content">
+                            <h3>Nyla Quilted Crossbody </h3>
+                            <p>Trendy and compact, featuring a quilted finish with a chain strap — perfect for parties or quick runs.  
+Size: 18cm (L) x 7cm (W) x 14cm (H)
+
+.</p>
+                            <div class="product-price">Ksh. 1,800</div>
+                            <div class="product-actions">
+                                <a href="https://wa.me/254769638625" class="btn btn-outline"><i class="fab fa-whatsapp"></i> Order</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product b -->
+                    <div class="product-card" data-category="bags">
+                        <div class="product-img">
+                            <img src="chest bag.jpg" alt="Refillable Perfume">
+                        </div>
+                        <div class="product-content">
+                            <h3>StealthFit Chest Bag
+</h3>
+                            <p>A sporty and compact chest bag designed for easy access and security. Worn across the chest or back, it features a zippered main pocket, small front compartment, and adjustable strap. Ideal for travel, biking, or casual streetwear looks.
+
+Size: 26cm (L) x 7cm (W) x 15cm (H)
+
+</p>
+                            <div class="product-price">Ksh. 2,500</div>
+                            <div class="product-actions">
+                                <a href="https://wa.me/254769638625" class="btn btn-outline"><i class="fab fa-whatsapp"></i> Order</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product c -->
+                    <div class="product-card" data-category="bags">
+                        <div class="product-img">
+                            <img src="bag3.jpg" alt="Refillable Perfume">
+                        </div>
+                        <div class="product-content">
+                            <h3>Eva Structured Satchel</h3>
+                            <p>A classic structured handbag with top handles and detachable strap. Great for office or formal wear.  
+Size: 28cm (L) x 11cm (W) x 22cm </p>
+                            <div class="product-price">Ksh.3,000</div>
+                            <div class="product-actions">
+                                <a href="https://wa.me/254769638625" class="btn btn-outline"><i class="fab fa-whatsapp"></i> Order</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product  d-->
+                    <div class="product-card" data-category="bags">
+                        <div class="product-img">
+                            <img src="bag4.jpg" alt="Refillable Perfume">
+                        </div>
+                        <div class="product-content">
+                            <h3>Milan Box Bag</h3>
+                            <p>A unique, boxy design with a secure clasp. Adds a chic touch to your evening look or brunch outfit.  
+Size: 21cm (L) x 8cm (W) x 17cm (H)
+
+</p>
+                            <div class="product-price">Ksh. 1,800</div>
+                            <div class="product-actions">
+                                <a href="https://wa.me/254769638625" class="btn btn-outline"><i class="fab fa-whatsapp"></i> Order</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product e -->
+                    <div class="product-card" data-category="perfumes">
+                        <div class="product-img">
+                            <img src="p1.jpg" alt="Refillable Perfume">
+                        </div>
+                        <div class="product-content">
+                            <h3>Velvet Bloom</h3>
+                            <p>100ml.</p>
+                            <div class="product-price">Ksh.100</div>
+                            <div class="product-actions">
+                                <a href="https://wa.me/254769638625" class="btn btn-outline"><i class="fab fa-whatsapp"></i> Order</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product f-->
+                    <div class="product-card" data-category="perfumes">
+                        <div class="product-img">
+                            <img src="p2.jpg" alt="Refillable Perfume">
+                        </div>
+                        <div class="product-content">
+                            <h3>Amber Dusk</h3>
+                            <p>100ml.</p>
+                            <div class="product-price">Ksh.150</div>
+                            <div class="product-actions">
+                                <a href="https://wa.me/254769638625" class="btn btn-outline"><i class="fab fa-whatsapp"></i> Order</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product g -->
+                    <div class="product-card" data-category="perfumes">
+                        <div class="product-img">
+                            <img src="p3.jpg" alt="Refillable Perfume">
+                        </div>
+                        <div class="product-content">
+                            <h3>Crystal Mist</h3>
+                            <p>100ml.</p>
+                            <div class="product-price">Ksh. 200</div>
+                            <div class="product-actions">
+                                <a href="https://wa.me/254769638625" class="btn btn-outline"><i class="fab fa-whatsapp"></i> Order</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product g -->
+                    <div class="product-card" data-category="perfumes">
+                        <div class="product-img">
+                            <img src="p4.jpg" alt="Refillable Perfume">
+                        </div>
+                        <div class="product-content">
+                            <h3>Golden Aura</h3>
+                            <p>100ml.</p>
+                            <div class="product-price">Ksh 175</div>
+                            <div class="product-actions">
+                                <a href="https://wa.me/254769638625" class="btn btn-outline"><i class="fab fa-whatsapp"></i> Order</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product h -->
+                    <div class="product-card" data-category="perfumes">
+                        <div class="product-img">
+                            <img src="p5.jpg" alt="Refillable Perfume">
+                        </div>
+                        <div class="product-content">
+                            <h3>Ocean Echo</h3>
+                            <p>100ml.</p>
+                            <div class="product-price">Ksh. 100</div>
+                            <div class="product-actions">
+                                <a href="https://wa.me/254769638625" class="btn btn-outline"><i class="fab fa-whatsapp"></i> Order</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product h -->
+                    <div class="product-card" data-category="perfumes">
+                        <div class="product-img">
+                            <img src="p6.jpg" alt="Refillable Perfume">
+                        </div>
+                        <div class="product-content">
+                            <h3>Midnight Rose</h3>
+                            <p>100ml.</p>
+                            <div class="product-price">Ksh 200</div>
+                            <div class="product-actions">
+                                <a href="https://wa.me/254769638625" class="btn btn-outline"><i class="fab fa-whatsapp"></i> Order</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product i -->
+                    <div class="product-card" data-category="footwear">
+                        <div class="product-img">
+                            <img src="d1.jpg" alt="Refillable Perfume">
+                        </div>
+                        <div class="product-content">
+                            <h3>Nova</h3>
+                            <p>Size 37-41.</p>
+                            <div class="product-price">Ksh. 450</div>
+                            <div class="product-actions">
+                                <a href="https://wa.me/254769638625" class="btn btn-outline"><i class="fab fa-whatsapp"></i> Order</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product j -->
+                    <div class="product-card" data-category="footwear">
+                        <div class="product-img">
+                            <img src="d2.jpg" alt="Refillable Perfume">
+                        </div>
+                        <div class="product-content">
+                            <h3>Bella Classic</h3>
+                            <p>Size 42-44</p>
+                            <div class="product-price">Ksh 400</div>
+                            <div class="product-actions">
+                                <a href="https://wa.me/254769638625" class="btn btn-outline"><i class="fab fa-whatsapp"></i> Order</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product k -->
+                    <div class="product-card" data-category="footwear">
+                        <div class="product-img">
+                            <img src="d3.jpg" alt="Refillable Perfume">
+                        </div>
+                        <div class="product-content">
+                            <h3>Kiara Velvet</h3>
+                            <p>Size 37-41</p>
+                            <div class="product-price">Ksh 350</div>
+                            <div class="product-actions">
+                                <a href="https://wa.me/254769638625" class="btn btn-outline"><i class="fab fa-whatsapp"></i> Order</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product l -->
+                    <div class="product-card" data-category="footwear">
+                        <div class="product-img">
+                            <img src="d4.jpg" alt="Refillable Perfume">
+                        </div>
+                        <div class="product-content">
+                            <h3>Talia Casual</h3>
+                            <p>Size 36-40.</p>
+                            <div class="product-price">Ksh 350</div>
+                            <div class="product-actions">
+                                <a href="https://wa.me/254769638625" class="btn btn-outline"><i class="fab fa-whatsapp"></i> Order</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product m-->
+                    <div class="product-card" data-category="footwear">
+                        <div class="product-img">
+                            <img src="d5.jpg" alt="Refillable Perfume">
+                        </div>
+                        <div class="product-content">
+                            <h3>Amara Bow</h3>
+                            <p>Size 36-41</p>
+                            <div class="product-price">Ksh 400</div>
+                            <div class="product-actions">
+                                <a href="https://wa.me/254769638625" class="btn btn-outline"><i class="fab fa-whatsapp"></i> Order</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product n -->
+                    <div class="product-card" data-category="footwear">
+                        <div class="product-img">
+                            <img src="d6.jpg" alt="Refillable Perfume">
+                        </div>
+                        <div class="product-content">
+                            <h3>Liana Glitter</h3>
+                            <p>Size 37-39.</p>
+                            <div class="product-price">Ksh.300</div>
+                            <div class="product-actions">
+                                <a href="https://wa.me/254769638625" class="btn btn-outline"><i class="fab fa-whatsapp"></i> Order</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product o -->
+                    <div class="product-card" data-category="accessories">
+                        <div class="product-img">
+                            <img src="e1.jpg" alt="Refillable Perfume">
+                        </div>
+                        <div class="product-content">
+                            <h3>Stud  </h3>
+                            <p> </p>
+                            <div class="product-price">Ksh 150</div>
+                            <div class="product-actions">
+                                <a href="https://wa.me/254769638625" class="btn btn-outline"><i class="fab fa-whatsapp"></i> Order</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product p -->
+                    <div class="product-card" data-category="accessories">
+                        <div class="product-img">
+                            <img src="e2.jpg" alt="Refillable Perfume">
+                        </div>
+                        <div class="product-content">
+                            <h3>Hoop</h3>
+                            <p></p>
+                            <div class="product-price">Ksh.100</div>
+                            <div class="product-actions">
+                                <a href="https://wa.me/254769638625" class="btn btn-outline"><i class="fab fa-whatsapp"></i> Order</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product q -->
+                    <div class="product-card" data-category="accessories">
+                        <div class="product-img">
+                            <img src="e3.jpg" alt="Refillable Perfume">
+                        </div>
+                        <div class="product-content">
+                            <h3>Drop</h3>
+                            <p></p>
+                            <div class="product-price">Ksh 50</div>
+                            <div class="product-actions">
+                                <a href="https://wa.me/254769638625" class="btn btn-outline"><i class="fab fa-whatsapp"></i> Order</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product r -->
+                    <div class="product-card" data-category="accessories">
+                        <div class="product-img">
+                            <img src="e4.jpg" alt="Refillable Perfume">
+                        </div>
+                        <div class="product-content">
+                            <h3>Chandelier</h3>
+                            <p></p>
+                            <div class="product-price">Ksh.200</div>
+                            <div class="product-actions">
+                                <a href="https://wa.me/254769638625" class="btn btn-outline"><i class="fab fa-whatsapp"></i> Order</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product s -->
+                    <div class="product-card" data-category="accessories">
+                        <div class="product-img">
+                            <img src="e5.jpg" alt="Refillable Perfume">
+                        </div>
+                        <div class="product-content">
+                            <h3>Ear Cuffs</h3>
+                            <p></p>
+                            <div class="product-price">Ksh. 100</div>
+                            <div class="product-actions">
+                                <a href="https://wa.me/254769638625" class="btn btn-outline"><i class="fab fa-whatsapp"></i> Order</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product t -->
+                    <div class="product-card" data-category="accessories">
+                        <div class="product-img">
+                            <img src="e6.jpg" alt="Refillable Perfume">
+                        </div>
+                        <div class="product-content">
+                            <h3>Tassel</h3>
+                            <p></p>
+                            <div class="product-price">Ksh 50</div>
+                            <div class="product-actions">
+                                <a href="https://wa.me/254769638625" class="btn btn-outline"><i class="fab fa-whatsapp"></i> Order</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 3 -->
+                    <div class="product-card" data-category="kids">
+                        <div class="product-img">
+                            <img src="k1.jpg" alt="Doll Shoes">
+                        </div>
+                        <div class="product-content">
+                            <h3>Bella Classic</h3>
+                            <p>Comfortable and stylish for children.Size 26-33</p>
+                            <div class="product-price">Ksh 250</div>
+                            <div class="product-actions">
+                                <a href="https://wa.me/254769638625" class="btn btn-outline"><i class="fab fa-whatsapp"></i> Order</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 4 -->
+                    <div class="product-card" data-category="kids">
+                        <div class="product-img">
+                            <img src="k2.jpg" alt="Statement Earrings">
+                        </div>
+                        <div class="product-content">
+                            <h3>Kiara Velvet</h3>
+                            <p>Size 29-32</p>
+                            <div class="product-price">Ksh 300</div>
+                            <div class="product-actions">
+                                <a href="https://wa.me/254769638625" class="btn btn-outline"><i class="fab fa-whatsapp"></i> Order</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 5 -->
+                    <div class="product-card" data-category="kids">
+                        <div class="product-img">
+                            <img src="k3.jpg" alt="Slim Chest Bag">
+                        </div>
+                        <div class="product-content">
+                            <h3>Talia Casual</h3>
+                            <p>Size 28-35</p>
+                            <div class="product-price">Ksh. 350</div>
+                            <div class="product-actions">
+                                <a href="https://wa.me/254769638625" class="btn btn-outline"><i class="fab fa-whatsapp"></i> Order</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 6 -->
+                    <div class="product-card" data-category="kids">
+                        <div class="product-img">
+                            <img src="k4.jpg" alt="Patterned Socks">
+                        </div>
+                        <div class="product-content">
+                            <h3>Amara Bow-Tie</h3>
+                            <p>Size 30-33.</p>
+                            <div class="product-price">Ksh 350</div>
+                            <div class="product-actions">
+                                <a href="https://wa.me/254769638625" class="btn btn-outline"><i class="fab fa-whatsapp"></i> Order</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 7 -->
+                    <div class="product-card" data-category="kids">
+                        <div class="product-img">
+                            <img src="k5.jpg" alt="Kids Doll Shoes">
+                        </div>
+                        <div class="product-content">
+                            <h3>Liana Kids Doll Shoes</h3>
+                            <p>Adorable and comfortable shoes for children aged 3-10.Size 25-35</p>
+                            <div class="product-price">Ksh. 300</div>
+                            <div class="product-actions">
+                                <a href="https://wa.me/254769638625" class="btn btn-outline"><i class="fab fa-whatsapp"></i> Order</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 8 -->
+                    <div class="product-card" data-category="kids">
+                        <div class="product-img">
+                            <img src="k6.jpg" alt="Travel Perfume">
+                        </div>
+                        <div class="product-content">
+                            <h3>Nova</h3>
+                            <p>Size 27-34.</p>
+                            <div class="product-price">Ksh 200</div>
+                            <div class="product-actions">
+                                <a href="https://wa.me/254769638625" class="btn btn-outline"><i class="fab fa-whatsapp"></i> Order</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Page -->
+    <div class="page" id="about">
+        <section class="about">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>About L & A Enterprise LTD</h2>
+                        <p>L & A Enterprise Limited is a stylish, modern retail destination dedicated to providing trendy and affordable fashion accessories and essentials for the fashion-conscious customer.</p>
+                        <p>Our carefully curated collection includes moneybags, slim bags, chest bags, refillable perfumes, socks, earrings, and doll shoes for both adults and children. We believe that accessories are the perfect way to express your personal style and make a statement.</p>
+                        <p>Founded in 2024 by the CEO,LEON MWANGI WANGUI, we've built a reputation for quality, affordability, and exceptional customer service. Our team constantly scouts global fashion trends to bring you the latest styles at accessible prices.</p>
+                        <p>Whether you're shopping online via WhatsApp or visiting our store, we're committed to making your experience seamless and enjoyable. Our accessories are designed to complement your lifestyle and enhance your everyday look.</p>
+                        <a href="#" class="btn">Our Story</a>
+                    </div>
+                    <div class="about-image">
+                        <img src="logo2.jpg" alt="L & A Enterprise Store">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact Page -->
+    <div class="page" id="contact">
+        <section class="contact">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Contact & Location</h2>
+                    <p>Visit our store or get in touch with us for any inquiries</p>
+                </div>
+                
+                <div class="contact-container">
+                    <div class="contact-info">
+                        <h2>Get In Touch</h2>
+                        
+                        <div class="contact-details">
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div class="contact-text">
+                                    <h4>Location</h4>
+                                    <p>Maili Nane,Umande Ward,Laikipia East,Laikipia County,Kenya</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-phone-alt"></i>
+                                </div>
+                                <div class="contact-text">
+                                    <h4>Phone</h4>
+                                    <p>+254 769 63 86 25</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div class="contact-text">
+                                    <h4>Email</h4>
+                                    <p>mwangileon87@gmail.com</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <a href="https://wa.me/254769638625" class="whatsapp-btn">
+                            <i class="fab fa-whatsapp"></i> Order via WhatsApp
+                        </a>
+                        
+                        <div class="opening-hours">
+                            <h3>Opening Hours</h3>
+                            <ul class="business-hours">
+                                <li>
+                                    <span>Monday - Friday</span>
+                                    <span>9:00 AM - 8:00 PM</span>
+                                </li>
+                                <li>
+                                    <span>Saturday</span>
+                                    <span>10:00 AM - 7:00 PM</span>
+                                </li>
+                                <li>
+                                    <span>Sunday</span>
+                                    <span>3:00 PM - 6:00 PM</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="map-container">
+                        <iframe src="logo2.jpg" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>L & A Enterprise Limited</h3>
+                    <p>A stylish, modern retail destination offering trendy and affordable fashion accessories and essentials for the fashion-conscious customer.</p>
+                    
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+                        <li><a href="#" class="nav-link" data-page="shop">Shop</a></li>
+                        <li><a href="#" class="nav-link" data-page="about">About Us</a></li>
+                        <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+               
+                
+                <div class="footer-col">
+                    <h3>Business Hours</h3>
+                    <ul class="business-hours">
+                        <li>
+                            <span>Monday - Friday</span>
+                            <span>9:00 AM - 8:00 PM</span>
+                        </li>
+                        <li>
+                            <span>Saturday</span>
+                            <span>10:00 AM - 7:00 PM</span>
+                        </li>
+                        <li>
+                            <span>Sunday</span>
+                            <span>3:00 PM - 6:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 L & A Enterprise Limited. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Page Navigation
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pages = document.querySelectorAll('.page');
+            const mobileToggle = document.getElementById('mobileToggle');
+            const navMenu = document.getElementById('navMenu');
+            
+            // Toggle mobile menu
+            mobileToggle.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+                this.innerHTML = navMenu.classList.contains('active') ? 
+                    '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+            });
+            
+            // Page switching
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Close mobile menu if open
+                    if (navMenu.classList.contains('active')) {
+                        navMenu.classList.remove('active');
+                        mobileToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                    }
+                    
+                    const targetPage = this.getAttribute('data-page');
+                    const category = this.getAttribute('data-category');
+                    
+                    // Remove active class from all pages and links
+                    pages.forEach(page => page.classList.remove('active'));
+                    navLinks.forEach(link => link.classList.remove('active'));
+                    
+                    // Add active class to target page and link
+                    document.getElementById(targetPage).classList.add('active');
+                    this.classList.add('active');
+                    
+                    // If navigating to shop page with category, filter products
+                    if (targetPage === 'shop' && category) {
+                        setTimeout(() => {
+                            filterProducts(category);
+                        }, 300);
+                    } else if (targetPage === 'shop') {
+                        // Reset to all products when navigating to shop without category
+                        setTimeout(() => {
+                            filterProducts('all');
+                        }, 300);
+                    }
+                    
+                    // Scroll to top
+                    window.scrollTo(0, 0);
+                });
+            });
+            
+            // Category filtering on shop page
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const productsGrid = document.getElementById('productsGrid');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    const filter = this.getAttribute('data-filter');
+                    filterProducts(filter);
+                });
+            });
+            
+            function filterProducts(category) {
+                const products = productsGrid.querySelectorAll('.product-card');
+                
+                products.forEach(product => {
+                    if (category === 'all' || product.getAttribute('data-category') === category) {
+                        product.style.display = 'block';
+                    } else {
+                        product.style.display = 'none';
+                    }
+                });
+            }
+            
+            // Sticky header on scroll
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('header');
+                if (window.scrollY > 100) {
+                    header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+                } else {
+                    header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.05)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
